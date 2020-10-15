@@ -166,14 +166,14 @@ std::string Operator::resolveMatchMessage(Transaction *t,
             ret = "Matched \"Operator `" + m_op + "' with parameter `" +
                 utils::string::limitTo(200, m_param) +
                 "' against variable `" + key + "' (Value: `" +
-                value + \
+                utils::string::limitTo(4, value) + \
                 "' )";
         } else {
             std::string p(m_string->evaluate(t));
             ret = "Matched \"Operator `" + m_op + "' with parameter `" +
                 utils::string::escapeQuotes(utils::string::limitTo(200, p)) +
                 "' against variable `" + key + "' (Value: `" +
-                value +
+                utils::string::limitTo(4, value) +
                 "' )";
         }
     }
